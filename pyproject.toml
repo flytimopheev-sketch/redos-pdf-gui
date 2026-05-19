@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redos-pdf-gui"
+version = "0.1.0"
+description = "GUI для операций с PDF (РЕД ОС / Linux, PySide6 + PyMuPDF)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+  "PySide6>=6.6,<7",
+  "pymupdf>=1.24.0",
+]
+
+[project.scripts]
+redos-pdf-gui = "redos_pdf_gui.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["redos_pdf_gui*"]

@@ -1,0 +1,43 @@
+name: Build RPM
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rpm:
+    runs-on: ubuntu-latest
+    container:
+      image: rockylinux:9
+    steps:
+      - name: Install git and build deps
+        run: |
+          dnf install -y epel-release || true
+          dnf install -y git-core rpm-build rsync python3-devel python3-pip python3-wheel python3-setuptools tar gzip findutils
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fix CRLF if present
+        run: |
+          if command -v sed >/dev/null; then
+            sed -i 's/\r$//' packaging/build-rpm.sh || true
+          fi
+          chmod +x packaging/build-rpm.sh
+
+      - name: Build RPM
+        run: ./packaging/build-rpm.sh
+
+      - name: Upload RPM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: redos-pdf-gui-rpm
+          path: |
+            rpmroot/RPMS/**/*.rpm
+            rpmroot/SRPMS/**/*.rpm
+          if-no-files-found: error

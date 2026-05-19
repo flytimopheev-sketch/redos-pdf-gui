@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=РЕД ОС PDF
+Name[ru]=РЕД ОС PDF
+Comment=Разделение, поворот, извлечение страниц, изображения и OCR
+Comment[ru]=Разделение, поворот, извлечение страниц, изображения и OCR
+Exec=redos-pdf-gui %f
+Icon=redos-pdf-gui
+Terminal=false
+Categories=Office;Graphics;2DGraphics;
+MimeType=application/pdf;
+Keywords=pdf;document;ocr;split;merge;
+StartupNotify=true
