@@ -4,18 +4,14 @@
 
 ## Установка RPM (РЕД ОС)
 
-### Вариант A — готовый `.rpm` из CI (без сборки у себя)
+### Вариант A — готовый `.rpm` из GitHub Actions
 
-Сейчас в этой среде **нельзя собрать RPM файл самому агенту**: Docker Engine не запущен, WSL без рабочего `bash`, нативного `rpmbuild` под Windows нет.
-
-Добавлен **GitHub Actions** (`.github/workflows/build-rpm.yml`): в контейнере **Rocky Linux 9** собирается тот же RPM, что и локально. После загрузки проекта на GitHub:
-
-1. **Actions** → workflow **Build RPM** → дождаться зелёной сборки (или **Run workflow** вручную).
-2. Внизу страницы — **Artifacts** → **`redos-pdf-gui-rpm`** → скачать zip.
-3. На РЕД ОС: распаковать и выполнить  
+1. Создайте репозиторий на GitHub и загрузите этот каталог (см. **`packaging/GITHUB-SETUP.md`**).
+2. После `git push` откройте **Actions** → **Build RPM** (или **Run workflow** вручную).
+3. Скачайте артефакт **`redos-pdf-gui-rpm`**, на РЕД ОС:  
    `sudo dnf install ./RPMS/noarch/redos-pdf-gui-*.rpm`
 
-Подробнее: **`packaging/README-GITHUB-ACTIONS.md`**.
+Локально в репозитории уже есть коммит и workflow `.github/workflows/build-rpm.yml` (сборка в Rocky Linux 9).
 
 ### Вариант B — без RPM, под root (из исходников, **без PyPI**)
 
