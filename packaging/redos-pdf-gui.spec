@@ -10,15 +10,12 @@ License:        MIT
 URL:            https://local/redos-pdf-gui
 Source0:        %{name}-%{version}.tar.gz
 
-BuildArch:      noarch
+BuildArch:      x86_64
 
 BuildRequires:  python3-devel
+BuildRequires:  python3-pip
 
-# Время выполнения: PySide6 и PyMuPDF из репозитория РЕД ОС / BaseOS / EPEL.
-# Если пакет не находится: dnf search pyside pymupdf и поправьте имена ниже.
 Requires:       python3 >= 3.9
-Requires:       python3-pyside6
-Requires:       python3-pymupdf
 Requires:       hicolor-icon-theme
 
 # Опционально для OCR в приложении (отдельно от RPM приложения)
@@ -33,21 +30,32 @@ Suggests:       tesseract-langpack-eng
 файл, экспорт страниц в изображения, сборка PDF из изображений, OCR через
 внешнюю утилиту ocrmypdf (пакеты ocrmypdf и tesseract ставятся отдельно).
 
+PySide6 и PyMuPDF встраиваются в пакет на этапе сборки, поэтому для офлайн-установки
+не требуются отдельные python3-pyside6 / python3-pymupdf из системных репозиториев.
+
 После установки: ярлык «РЕД ОС PDF» в меню офиса / графики, команда %{_bindir}/redos-pdf-gui.
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
 
 %build
-# Python-пакет без нативной сборки: отдельный этап build не требуется.
+# Вендорим Python-зависимости в пакет для офлайн-установки на целевой системе.
+%{__python3} -m pip install --upgrade pip
+%{__python3} -m pip install --no-cache-dir --only-binary=:all: \
+  --target vendor \
+  PySide6 pymupdf
 
 %install
-install -d %{buildroot}%{python3_sitelib}/redos_pdf_gui
-cp -a redos_pdf_gui/* %{buildroot}%{python3_sitelib}/redos_pdf_gui/
+install -d %{buildroot}/opt/redos-pdf-gui/app
+cp -a redos_pdf_gui %{buildroot}/opt/redos-pdf-gui/app/
+
+install -d %{buildroot}/opt/redos-pdf-gui/vendor
+cp -a vendor/* %{buildroot}/opt/redos-pdf-gui/vendor/
 
 install -d %{buildroot}%{_bindir}
 cat > %{buildroot}%{_bindir}/redos-pdf-gui <<'EOF'
 #!/usr/bin/sh
+export PYTHONPATH="/opt/redos-pdf-gui/app:/opt/redos-pdf-gui/vendor${PYTHONPATH:+:$PYTHONPATH}"
 exec /usr/bin/python3 -m redos_pdf_gui "$@"
 EOF
 chmod 0755 %{buildroot}%{_bindir}/redos-pdf-gui
@@ -71,7 +79,7 @@ fi
 %license LICENSE
 %doc README.md PLAN.md
 %{_bindir}/redos-pdf-gui
-%{python3_sitelib}/redos_pdf_gui/
+/opt/redos-pdf-gui/
 %{_datadir}/applications/redos-pdf-gui.desktop
 %{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
 
