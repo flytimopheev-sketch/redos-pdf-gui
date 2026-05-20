@@ -11,6 +11,11 @@ URL:            https://local/redos-pdf-gui
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      x86_64
+# Мы вшиваем Python wheels (PySide6/PyMuPDF) в /opt. Для них RPM-сканер ELF
+# генерирует огромный список Requires на системные библиотеки (Qt6/ffmpeg/etc),
+# которые на целевой офлайн РЕД ОС могут отсутствовать как пакеты-provides.
+# Отключаем автогенерацию Requires/Provides и задаём зависимости вручную.
+AutoReqProv:    no
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-pip
