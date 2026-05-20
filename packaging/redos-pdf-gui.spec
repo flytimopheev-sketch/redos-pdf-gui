@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           redos-pdf-gui
-Version:        0.2.0
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        Графический инструмент для операций с PDF
 
@@ -25,8 +25,8 @@ Requires:       hicolor-icon-theme
 
 %description
 Приложение PDFtool на Qt6 (PySide6) и PyMuPDF: объединение PDF, разделение,
-поворот и удаление страниц, изменение порядка, извлечение, конвертация
-изображений и упорядочивание файлов в каталоге.
+поворот и удаление страниц, улучшение яркости и контраста (предпросмотр),
+извлечение, конвертация изображений и упорядочивание файлов в каталоге.
 
 PySide6 и PyMuPDF встраиваются в пакет на этапе сборки, поэтому для офлайн-установки
 не требуются отдельные python3-pyside6 / python3-pymupdf из системных репозиториев.
@@ -41,7 +41,7 @@ PySide6 и PyMuPDF встраиваются в пакет на этапе сбо
 %{__python3} -m pip install --upgrade pip
 %{__python3} -m pip install --no-cache-dir --only-binary=:all: \
   --target vendor \
-  PySide6 pymupdf
+  PySide6 pymupdf Pillow
 # dev-утилиты PySide6 не нужны в runtime и ломают brp-mangle-shebangs
 rm -rf vendor/PySide6/scripts
 
@@ -84,6 +84,8 @@ fi
 %{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
 
 %changelog
+* Wed May 20 2026 redos-pdf-gui 0.3.0-1
+- Яркость/контраст с предпросмотром, пресеты Скан/Фото
 * Wed May 20 2026 redos-pdf-gui 0.2.0-1
 - PDFtool: объединение PDF, новый интерфейс, без OCR
 * Wed May 20 2026 redos-pdf-gui 0.1.0-1
