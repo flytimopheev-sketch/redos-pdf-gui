@@ -44,6 +44,8 @@ PySide6 и PyMuPDF встраиваются в пакет на этапе сбо
 %{__python3} -m pip install --no-cache-dir --only-binary=:all: \
   --target vendor \
   PySide6 pymupdf
+# dev-утилиты PySide6 не нужны в runtime и ломают brp-mangle-shebangs
+rm -rf vendor/PySide6/scripts
 
 %install
 install -d %{buildroot}/opt/redos-pdf-gui/app
