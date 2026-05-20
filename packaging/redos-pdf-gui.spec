@@ -14,7 +14,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
-BuildRequires:  python3-wheel
+# Модуль Python «wheel»: в CI ставится через «pip install wheel». Локально: dnf install python3-wheel (часто из CRB) или pip install wheel.
 BuildRequires:  python3-pip
 
 # Время выполнения: PySide6 и PyMuPDF из репозитория РЕД ОС / BaseOS / EPEL.

@@ -3,7 +3,11 @@
 ## Зависимости для сборки
 
 ```bash
-sudo dnf install rpm-build rsync python3-devel python3-pip python3-wheel python3-setuptools
+sudo dnf install -y dnf-plugins-core
+sudo dnf config-manager --enable crb || true   # Rocky / Alma / RHEL: часто здесь python3-wheel
+sudo dnf install rpm-build rsync python3-devel python3-pip python3-setuptools
+# Если «dnf install python3-wheel» недоступен:
+python3 -m pip install --user wheel
 ```
 
 ## Сборка одной командой
