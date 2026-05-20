@@ -9,7 +9,8 @@
 1. Создайте репозиторий на GitHub и загрузите этот каталог (см. **`packaging/GITHUB-SETUP.md`**).
 2. После `git push` откройте **Actions** → **Build RPM** (или **Run workflow** вручную).
 3. Скачайте артефакт **`redos-pdf-gui-rpm`**, на РЕД ОС:  
-   `sudo dnf install ./RPMS/noarch/redos-pdf-gui-*.rpm`
+   `sudo dnf install ./RPMS/x86_64/redos-pdf-gui-*.rpm`  
+   (bundled PySide6/PyMuPDF, см. **`STABLE.md`** — зафиксированная рабочая база.)
 
 Локально в репозитории уже есть коммит и workflow `.github/workflows/build-rpm.yml` (сборка в Rocky Linux 9).
 
