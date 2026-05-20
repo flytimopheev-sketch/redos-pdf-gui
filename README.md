@@ -10,7 +10,7 @@
 2. После `git push` откройте **Actions** → **Build RPM** (или **Run workflow** вручную).
 3. Скачайте артефакт **`redos-pdf-gui-rpm`**, на РЕД ОС:  
    `sudo dnf install ./RPMS/x86_64/redos-pdf-gui-*.rpm`  
-   (bundled PySide6/PyMuPDF, см. **`STABLE.md`** — зафиксированная рабочая база.)
+   (bundled PySide6/PyMuPDF, см. **`STABLE.md`** — текущая стабильная база **v0.2.0-stable** / PDFtool.)
 
 Локально в репозитории уже есть коммит и workflow `.github/workflows/build-rpm.yml` (сборка в Rocky Linux 9).
 
