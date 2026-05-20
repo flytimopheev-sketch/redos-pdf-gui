@@ -52,6 +52,14 @@ def test_split_each(three_page_pdf: Path, tmp_path: Path) -> None:
     doc.close()
 
 
+def test_merge_pdfs(three_page_pdf: Path, tmp_path: Path) -> None:
+    out = tmp_path / "merged.pdf"
+    pdf_engine.merge_pdfs([three_page_pdf, three_page_pdf], out)
+    doc = pdf_engine.open_document(out)
+    assert len(doc) == 6
+    doc.close()
+
+
 def test_reorder_invalid(three_page_pdf: Path) -> None:
     doc = pdf_engine.open_document(three_page_pdf)
     with pytest.raises(pdf_engine.PdfEngineError):

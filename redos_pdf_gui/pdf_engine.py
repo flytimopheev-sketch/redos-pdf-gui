@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import shutil
-import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import fitz  # PyMuPDF
 
@@ -53,6 +52,23 @@ def extract_pages(doc: fitz.Document, indices: Sequence[int]) -> fitz.Document:
         if 0 <= i < len(doc):
             out.insert_pdf(doc, from_page=i, to_page=i)
     return out
+
+
+def merge_pdfs(paths: Sequence[str | Path], out_path: str | Path) -> None:
+    """Объединить несколько PDF в один файл (порядок как в списке paths)."""
+    if not paths:
+        raise PdfEngineError("Выберите хотя бы один PDF.")
+    out = fitz.open()
+    try:
+        for raw in paths:
+            src = open_document(raw)
+            try:
+                out.insert_pdf(src)
+            finally:
+                src.close()
+        save_document(out, out_path)
+    finally:
+        out.close()
 
 
 def reorder_pages(doc: fitz.Document, new_order: Sequence[int]) -> fitz.Document:
@@ -158,29 +174,6 @@ def organize_pdfs(
         shutil.copy2(src, target)
         out.append(target)
     return out
-
-
-def run_ocrmypdf(in_path: Path, out_path: Path, *, lang: str = "rus+eng") -> None:
-    exe = shutil.which("ocrmypdf")
-    if not exe:
-        raise PdfEngineError(
-            "Не найден ocrmypdf. Установите пакет (например python3-ocrmypdf или pip) "
-            "и tesseract-ocr с языковыми данными."
-        )
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        exe,
-        "-l",
-        lang,
-        "--skip-text",
-        str(in_path),
-        str(out_path),
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
-    if proc.returncode != 0:
-        raise PdfEngineError(
-            f"ocrmypdf завершился с кодом {proc.returncode}:\n{proc.stderr or proc.stdout}"
-        )
 
 
 @dataclass

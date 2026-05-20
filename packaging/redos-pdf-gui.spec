@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           redos-pdf-gui
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Графический инструмент для операций с PDF
 
@@ -23,22 +23,15 @@ BuildRequires:  python3-pip
 Requires:       python3 >= 3.9
 Requires:       hicolor-icon-theme
 
-# Опционально для OCR в приложении (отдельно от RPM приложения)
-Suggests:       ocrmypdf
-Suggests:       tesseract
-Suggests:       tesseract-langpack-rus
-Suggests:       tesseract-langpack-eng
-
 %description
-Приложение на Qt6 (PySide6) и PyMuPDF для РЕД ОС: разделение PDF по страницам
-и диапазонам, поворот и удаление страниц, изменение порядка, извлечение в новый
-файл, экспорт страниц в изображения, сборка PDF из изображений, OCR через
-внешнюю утилиту ocrmypdf (пакеты ocrmypdf и tesseract ставятся отдельно).
+Приложение PDFtool на Qt6 (PySide6) и PyMuPDF: объединение PDF, разделение,
+поворот и удаление страниц, изменение порядка, извлечение, конвертация
+изображений и упорядочивание файлов в каталоге.
 
 PySide6 и PyMuPDF встраиваются в пакет на этапе сборки, поэтому для офлайн-установки
 не требуются отдельные python3-pyside6 / python3-pymupdf из системных репозиториев.
 
-После установки: ярлык «РЕД ОС PDF» в меню офиса / графики, команда %{_bindir}/redos-pdf-gui.
+После установки: ярлык PDFtool в меню, команда %{_bindir}/redos-pdf-gui.
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
@@ -91,5 +84,7 @@ fi
 %{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
 
 %changelog
+* Wed May 20 2026 redos-pdf-gui 0.2.0-1
+- PDFtool: объединение PDF, новый интерфейс, без OCR
 * Wed May 20 2026 redos-pdf-gui 0.1.0-1
-- Первый пакет с ярлыком и иконкой
+- Первый пакет с bundled зависимостями
