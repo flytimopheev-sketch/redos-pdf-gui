@@ -13,9 +13,6 @@ Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
-BuildRequires:  python3-setuptools
-# Модуль Python «wheel»: в CI ставится через «pip install wheel». Локально: dnf install python3-wheel (часто из CRB) или pip install wheel.
-BuildRequires:  python3-pip
 
 # Время выполнения: PySide6 и PyMuPDF из репозитория РЕД ОС / BaseOS / EPEL.
 # Если пакет не находится: dnf search pyside pymupdf и поправьте имена ниже.
@@ -42,12 +39,18 @@ Suggests:       tesseract-langpack-eng
 %autosetup -p1 -n %{name}-%{version}
 
 %build
-%{__python3} -m pip wheel -w dist --no-deps --no-build-isolation .
+# Python-пакет без нативной сборки: отдельный этап build не требуется.
 
 %install
-%{__python3} -m pip install --no-compile --no-deps \
-  --root %{buildroot} --prefix %{_prefix} \
-  dist/*.whl
+install -d %{buildroot}%{python3_sitelib}/redos_pdf_gui
+cp -a redos_pdf_gui/* %{buildroot}%{python3_sitelib}/redos_pdf_gui/
+
+install -d %{buildroot}%{_bindir}
+cat > %{buildroot}%{_bindir}/redos-pdf-gui <<'EOF'
+#!/usr/bin/sh
+exec /usr/bin/python3 -m redos_pdf_gui "$@"
+EOF
+chmod 0755 %{buildroot}%{_bindir}/redos-pdf-gui
 
 install -Dpm0644 packaging/icons/redos-pdf-gui.svg \
   %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
@@ -69,10 +72,9 @@ fi
 %doc README.md PLAN.md
 %{_bindir}/redos-pdf-gui
 %{python3_sitelib}/redos_pdf_gui/
-%{python3_sitelib}/redos_pdf_gui-*.dist-info/
 %{_datadir}/applications/redos-pdf-gui.desktop
 %{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
 
 %changelog
-* Wed May 14 2026 redos-pdf-gui 0.1.0-1
+* Wed May 20 2026 redos-pdf-gui 0.1.0-1
 - Первый пакет с ярлыком и иконкой
