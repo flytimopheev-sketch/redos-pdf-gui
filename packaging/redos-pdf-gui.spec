@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           redos-pdf-gui
-Version:        0.3.0
+Version:        0.3.1
 Release:        1%{?dist}
 Summary:        Графический инструмент для операций с PDF
 
@@ -22,6 +22,10 @@ BuildRequires:  python3-pip
 
 Requires:       python3 >= 3.9
 Requires:       hicolor-icon-theme
+# Минимум для Qt xcb на РЕД ОС (если dnf ругается — поставьте вручную libxcb, libX11, libxkbcommon)
+Requires:       libxcb
+Requires:       libX11
+Requires:       libxkbcommon
 
 %description
 Приложение PDFtool на Qt6 (PySide6) и PyMuPDF: объединение PDF, разделение,
@@ -53,12 +57,8 @@ install -d %{buildroot}/opt/redos-pdf-gui/vendor
 cp -a vendor/* %{buildroot}/opt/redos-pdf-gui/vendor/
 
 install -d %{buildroot}%{_bindir}
-cat > %{buildroot}%{_bindir}/redos-pdf-gui <<'EOF'
-#!/usr/bin/sh
-export PYTHONPATH="/opt/redos-pdf-gui/app:/opt/redos-pdf-gui/vendor${PYTHONPATH:+:$PYTHONPATH}"
-exec /usr/bin/python3 -m redos_pdf_gui "$@"
-EOF
-chmod 0755 %{buildroot}%{_bindir}/redos-pdf-gui
+install -pm0755 packaging/redos-pdf-gui.sh %{buildroot}%{_bindir}/redos-pdf-gui
+ln -sf redos-pdf-gui %{buildroot}%{_bindir}/pdftool
 
 install -Dpm0644 packaging/icons/redos-pdf-gui.svg \
   %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
@@ -79,11 +79,14 @@ fi
 %license LICENSE
 %doc README.md PLAN.md
 %{_bindir}/redos-pdf-gui
+%{_bindir}/pdftool
 /opt/redos-pdf-gui/
 %{_datadir}/applications/redos-pdf-gui.desktop
 %{_datadir}/icons/hicolor/scalable/apps/redos-pdf-gui.svg
 
 %changelog
+* Wed May 20 2026 redos-pdf-gui 0.3.1-1
+- Лаунчер: QT_PLUGIN_PATH/LD_LIBRARY_PATH для bundled PySide6, команда pdftool
 * Wed May 20 2026 redos-pdf-gui 0.3.0-1
 - Яркость/контраст с предпросмотром, пресеты Скан/Фото
 * Wed May 20 2026 redos-pdf-gui 0.2.0-1
